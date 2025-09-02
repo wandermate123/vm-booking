@@ -3,6 +3,7 @@ import { useBooking } from '../../../contexts/BookingContext';
 import { ChevronLeft, ArrowRight, Users, Calendar, CheckCircle } from 'lucide-react';
 import { useToast } from '../../common/Toast';
 import LoadingSpinner from '../../common/LoadingSpinner';
+import { getImageWithFallback } from '../../../utils/imagePlaceholders';
 
 const BookingSummary = () => {
   const { state, dispatch } = useBooking();
@@ -109,7 +110,7 @@ const BookingSummary = () => {
               {state.selectedVilla && (
                 <div className="flex items-start space-x-4">
                   <img 
-                    src={state.selectedVilla.images?.[0] || 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800'} 
+                    src={state.selectedVilla.images?.[0] || getImageWithFallback('VILLA_DEFAULT', 'VILLA_DEFAULT')} 
                     alt={state.selectedVilla.name}
                     className="w-24 h-24 object-cover rounded"
                   />

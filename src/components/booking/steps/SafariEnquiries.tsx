@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useBooking } from '../../../contexts/BookingContext';
-import { ChevronLeft, ArrowRight, CheckCircle, Plus, Minus } from 'lucide-react';
+import { ChevronLeft, ArrowRight, CheckCircle, Plus, Minus, MapPin } from 'lucide-react';
 import { useToast } from '../../common/Toast';
 
 const SafariEnquiries = () => {
@@ -78,6 +78,11 @@ const SafariEnquiries = () => {
     dispatch({ type: 'SET_STEP', payload: 2 });
   };
 
+  const handleAddSafari = () => {
+    showSuccess('Add Safari', 'Contact us to add a custom safari experience!');
+    // You can implement a modal or form here to add custom safaris
+  };
+
   const calculateSafariTotal = () => {
     return safariOptions.reduce((sum, safari) => sum + (safari.price * safari.quantity), 0);
   };
@@ -87,6 +92,13 @@ const SafariEnquiries = () => {
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <h1 className="text-2xl font-light text-gray-800">Village Machaan</h1>
+          <button
+            onClick={handleAddSafari}
+            className="flex items-center space-x-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
+          >
+            <MapPin className="w-4 h-4" />
+            <span>Add Safari</span>
+          </button>
         </div>
       </div>
 

@@ -33,7 +33,7 @@ INSERT INTO villas (id, name, description, base_price, max_guests, amenities, im
   15000,
   4,
   ARRAY['Forest View', 'Private Deck', 'Glass Walls', 'Eco-Friendly', 'Air Conditioning', 'Mini Bar'],
-  ARRAY['https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  ARRAY['/images/placeholders/villa-1.jpg'],
   'active'
 ),
 (
@@ -43,7 +43,7 @@ INSERT INTO villas (id, name, description, base_price, max_guests, amenities, im
   18000,
   6,
   ARRAY['Garden View', 'BBQ Area', 'Spacious Living', 'Modern Kitchen', 'Family Room', 'Outdoor Seating'],
-  ARRAY['https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  ARRAY['/images/placeholders/villa-2.jpg'],
   'active'
 ),
 (
@@ -53,7 +53,7 @@ INSERT INTO villas (id, name, description, base_price, max_guests, amenities, im
   22000,
   8,
   ARRAY['Lake View', 'Private Pool', 'Premium Suite', 'Butler Service', 'Jacuzzi', 'Wine Cellar'],
-  ARRAY['https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  ARRAY['/images/placeholders/villa-3.jpg'],
   'active'
 ) ON CONFLICT (id) DO NOTHING;
 

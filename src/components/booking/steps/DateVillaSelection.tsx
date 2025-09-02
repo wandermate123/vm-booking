@@ -5,6 +5,7 @@ import { VillaService } from '../../../services/villaService';
 import { BookingService } from '../../../services/bookingService';
 import { useToast } from '../../common/Toast';
 import LoadingSpinner from '../../common/LoadingSpinner';
+import { getImageWithFallback } from '../../../utils/imagePlaceholders';
 
 const DateVillaSelection = () => {
   const { state, dispatch } = useBooking();
@@ -415,7 +416,7 @@ const DateVillaSelection = () => {
                 {/* Villa Image */}
                 <div className="relative">
                   <img 
-                    src={selectedVilla.images?.[0] || 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800'} 
+                    src={selectedVilla.images?.[0] || getImageWithFallback('VILLA_DEFAULT', 'VILLA_DEFAULT')} 
                     alt={selectedVilla.name}
                     className="w-full h-80 lg:h-96 object-cover"
                   />
